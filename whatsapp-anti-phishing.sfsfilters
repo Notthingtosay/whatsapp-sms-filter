@@ -1,0 +1,68 @@
+{
+  "appVersion": "4.0.2",
+  "author": "Notthingtosay",
+  "description": "拦截假冒 WhatsApp 账号验证/收回使用权钓鱼短信（繁简通用、覆盖仿冒域名与明文链接），自动放行官方验证码。",
+  "exportedAt": "2026-12-03T06:15:00Z",
+  "filters": [
+    {
+      "matching": "regex",
+      "target": "body",
+      "text": "(?i)^(?![\\s\\S]*(?:收回|停用|[註注][銷销]|[凍冻][結结]|本[機机]|工作日|本人使用|[異异]常|[實实]名|解除限制|https?://(?!(?:[a-z0-9-]+\\.)*(?:whatsapp\\.com|wa\\.me)(?:/|\\?|#|\\s|$))|(?:^|[\\s/:：，,。（(點点])(?!(?:[a-z0-9-]+\\.)*(?:whatsapp\\.com|wa\\.me)(?:/|\\?|#|\\s|$))[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.(?:com|net|org|cc|top|vip|xyz|icu|hk|tw|cn|me|co|io|site|click|shop|info|link|app|online|live|club|fun|ly|gl|at)(?:/|\\?|#|\\s|$)))[\\s\\S]{0,160}(?:your whatsapp(?: business)? code|您的\\s*whatsapp(?: business)?\\s*(?:驗證碼|验证码)|whatsapp(?: business)?\\s*(?:code|驗證碼|验证码))[:：\\s是為为]{1,4}\\d{3}-?\\d{3}[\\s\\S]{0,220}$",
+      "type": "allow"
+    },
+    {
+      "folder": "junk",
+      "matching": "regex",
+      "target": "body",
+      "text": "(收回[\\s\\S]{0,12}使用[權权]|工作日[\\s\\S]{0,8}(?:收回|停用|[註注][銷销]|[凍冻][結结]|限制|[刪删]除)|(?:12|24|48)[小小時时][\\s\\S]{0,8}(?:收回|停用|[註注][銷销]|[凍冻][結结]|限制|失效))",
+      "type": "deny"
+    },
+    {
+      "folder": "junk",
+      "matching": "regex",
+      "target": "body",
+      "text": "([輸输]入[\\s\\S]{0,4}本[機机][號号][碼码]|本[機机][號号][碼码][\\s\\S]{0,4}[驗验][證证]|[確确][保認认][\\s\\S]{0,6}[賬账帳][戶户號号][\\s\\S]{0,20}本人使用)",
+      "type": "deny"
+    },
+    {
+      "folder": "junk",
+      "matching": "regex",
+      "target": "all",
+      "text": "(?i)(?=[\\s\\S]*whats\\s*app)[\\s\\S]*https?://(?!(?:[a-z0-9-]+\\.)*(?:whatsapp\\.com|wa\\.me)(?:/|\\?|#|\\s|$))",
+      "type": "deny"
+    },
+    {
+      "folder": "junk",
+      "matching": "regex",
+      "target": "all",
+      "text": "(?i)(?=[\\s\\S]*whats\\s*app)[\\s\\S]*(?:^|[\\s:：，,。（(點点])(?!(?:[a-z0-9-]+\\.)*(?:whatsapp\\.com|wa\\.me)(?:/|\\?|#|\\s|$))[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.(?:com|net|org|cc|top|vip|xyz|icu|shop|site|click|info|hk|tw|cn|me|co|io|app|link|online|live|club|fun|ly|gl|at)(?:/|\\?|#|\\s|$)",
+      "type": "deny"
+    },
+    {
+      "folder": "junk",
+      "matching": "regex",
+      "target": "all",
+      "text": "(?i)(?=[\\s\\S]*whats\\s*app)[\\s\\S]*(?:[賬账帳][戶户號号][\\s\\S]{0,8}(?:[異异]常|停用|[註注][銷销]|[凍冻][結结]|封禁|受限|[風风][險险]|到期|回收|收回)|[實实]名[驗验][證证]|[資资]料更新|重新[啟启]用|解除限制|[確确][認认]本人)",
+      "type": "deny"
+    },
+    {
+      "folder": "junk",
+      "matching": "regex",
+      "target": "body",
+      "text": "(?i)(?:https?://)?(?:[a-z0-9-]+\\.)*(?:web\\.hk\\d*-?ws|hk\\d*-?ws\\d*|ws-?hk\\d*|wa-?hk\\d*|hk\\d*-?wa\\d*|web-?whats?app|whats?app-?(?:web|hk|tw|verify|vip|login|check|support|official))[a-z0-9-]*\\.[a-z]{2,10}",
+      "type": "deny"
+    },
+    {
+      "folder": "junk",
+      "matching": "regex",
+      "target": "body",
+      "text": "(?i)(?:[賬账帳][戶户號号]|本人使用|[驗验][證证]|登[入錄录]|解除|停用|安全[風风][險险])[\\s\\S]{0,80}http://",
+      "type": "deny"
+    }
+  ],
+  "format": "simply-filter-sms-filters",
+  "homepage": "https://github.com/Notthingtosay/whatsapp-sms-filter",
+  "locale": "zh-HK",
+  "name": "WhatsApp 防诈规则",
+  "version": 2
+}
